@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DineLux — Demo Ordering</title>
+<title>DineLux — Private Test Ordering</title>
 <style>
 :root{--bg:#11110f;--panel:#1c1b18;--gold:#d9b978;--cream:#f4ecdc;--muted:#b9b09f}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -29,34 +29,35 @@ input,select{background:#24221d;color:var(--cream);border:1px solid #514735;bord
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><div><div class="logo">DineLux</div><div class="tag">DISCOVER · DINE · DELIGHT</div></div><button class="ghost" onclick="openCart()">🛍 Cart <span id="cartCount">0</span></button></div></header>
-<section class="hero"><div class="inner"><div class="eyebrow">A MORE REFINED WAY TO ORDER</div><h1>Good taste.<br><em>Delivered beautifully.</em></h1><p>Discover handpicked restaurants and signature dishes around Hyderabad.</p><button onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Start ordering ↓</button></div></section>
+<header><div class="wrap nav"><div><div class="logo">DineLux</div><div class="tag">YOUR KITCHEN · YOUR BRAND · YOUR ORDERS</div></div><button class="ghost" onclick="openCart()">🛍 Cart <span id="cartCount">0</span></button></div></header>
+<div style="background:#30291d;border-bottom:1px solid #8e7444;color:#e5c98a;text-align:center;padding:9px 14px;font-size:12px;letter-spacing:1px;font-weight:700">PRIVATE TEST MODE — Orders are simulated only. No food sale, payment or delivery.</div>
+<section class="hero"><div class="inner"><div class="eyebrow">A MORE REFINED WAY TO ORDER</div><h1>Good taste.<br><em>Delivered beautifully.</em></h1><p>Explore multiple food categories from the DineLux cloud kitchen.</p><button onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Start ordering ↓</button></div></section>
 <section class="section" id="menu">
- <div class="bar"><div><div class="eyebrow">THE DINE LUX EDIT</div><h2 style="font:30px Georgia;margin:5px 0">Explore the menu</h2></div><input id="search" placeholder="Search dishes or restaurants…" oninput="render()"></div>
+ <div class="bar"><div><div class="eyebrow">THE DINELUX MENU</div><h2 style="font:30px Georgia;margin:5px 0">Explore our menu</h2></div><input id="search" placeholder="Search DineLux dishes…" oninput="render()"></div>
  <div class="filters" id="filters"></div><div class="grid" id="products"></div>
 </section>
-<div class="cartbox"><div><b id="cartSummary">Your cart is empty</b><div class="note">Demo checkout · No payment collected</div></div><button onclick="openCart()">View cart</button></div>
+<div class="cartbox"><div><b id="cartSummary">Your cart is empty</b><div class="note">PRIVATE TEST MODE · No payment collected</div></div><button onclick="openCart()">View cart</button></div>
 <div class="modal" id="cartModal"><div class="dialog">
  <div class="bar"><h2 style="font:28px Georgia;margin:0">Your order</h2><button class="ghost" onclick="closeCart()">✕</button></div>
  <div id="cartLines"></div><div class="line"><b>Subtotal</b><b class="total" id="subtotal">₹0</b></div>
  <p class="note">Delivery fee and taxes are not included in this prototype.</p>
- <h3 style="font:22px Georgia">Delivery details</h3>
+ <h3 style="font:22px Georgia">Test details</h3><p class="note">Use dummy details while testing. Do not enter real customer information.</p>
  <input id="custName" placeholder="Your name" style="width:100%;margin-bottom:9px">
  <input id="custPhone" placeholder="Mobile number" inputmode="numeric" style="width:100%;margin-bottom:9px">
  <input id="custAddress" placeholder="Delivery address" style="width:100%;margin-bottom:14px">
- <button style="width:100%" onclick="placeOrder()">Place demo order</button>
- <p class="note">This is a demonstration only. It does not contact a restaurant or process a real payment.</p>
+ <button style="width:100%" onclick="placeOrder()">Place test order</button>
+ <p class="note">Private test only: details stay in this browser session. This does not send an order to DineLux, collect payment or arrange delivery.</p>
  <div id="confirmation"></div>
 </div></div>
-<footer><div class="logo" style="font-size:24px">DineLux</div>Concept ordering prototype · Sample restaurants, dishes and prices · Hyderabad</footer>
+<footer><div class="logo" style="font-size:24px">DineLux</div>DineLux private test website · Sample dishes and prices · No real orders or payments</footer>
 <script>
 const items=[
- {id:1,name:"Hyderabadi Dum Biryani",restaurant:"Nawab's Table",cat:"Biryani",price:289,img:"https://images.unsplash.com/photo-1563379091339-03246963d96c?w=700"},
- {id:2,name:"Paneer Tikka Platter",restaurant:"The Saffron Room",cat:"Indian",price:249,img:"https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=700"},
- {id:3,name:"Truffle Alfredo Pasta",restaurant:"Olive & Thyme",cat:"Italian",price:359,img:"https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=700"},
- {id:4,name:"Classic Margherita Pizza",restaurant:"Casa Forno",cat:"Italian",price:329,img:"https://images.unsplash.com/photo-1513104890138-7c749659a591?w=700"},
- {id:5,name:"Chocolate Lava Cake",restaurant:"Atelier Desserts",cat:"Desserts",price:179,img:"https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=700"},
- {id:6,name:"Mango Cheesecake",restaurant:"Atelier Desserts",cat:"Desserts",price:219,img:"https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=700"}
+ {id:1,name:"Hyderabadi Dum Biryani",restaurant:"DineLux Kitchen",cat:"Biryani",price:289,img:"https://images.unsplash.com/photo-1563379091339-03246963d96c?w=700"},
+ {id:2,name:"Paneer Tikka Platter",restaurant:"DineLux Kitchen",cat:"Indian",price:249,img:"https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=700"},
+ {id:3,name:"Truffle Alfredo Pasta",restaurant:"DineLux Kitchen",cat:"Italian",price:359,img:"https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=700"},
+ {id:4,name:"Classic Margherita Pizza",restaurant:"DineLux Kitchen",cat:"Italian",price:329,img:"https://images.unsplash.com/photo-1513104890138-7c749659a591?w=700"},
+ {id:5,name:"Chocolate Lava Cake",restaurant:"DineLux Kitchen",cat:"Desserts",price:179,img:"https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=700"},
+ {id:6,name:"Mango Cheesecake",restaurant:"DineLux Kitchen",cat:"Desserts",price:219,img:"https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=700"}
 ];
 // Replace intentionally invalid sample image URLs with stable food-photo fallbacks.
 items[2].img="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=700";
@@ -68,7 +69,7 @@ function setCategory(c){category=c;document.querySelectorAll(".filters button").
 function render(){
  const q=document.getElementById("search").value.toLowerCase();
  const list=items.filter(x=>(category==="All"||x.cat===category)&&(x.name+" "+x.restaurant).toLowerCase().includes(q));
- document.getElementById("products").innerHTML=list.map(x=>`<article class="card"><img src="${x.img}" alt="${x.name}" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=700'"><div class="cardbody"><div class="meta">${x.restaurant} · ${x.cat}</div><h3>${x.name}</h3><div class="price">₹${x.price}</div><div class="cardfoot"><span class="meta">Sample menu item</span><button onclick="add(${x.id})">Add +</button></div></div></article>`).join("")||"<p>No dishes found. Try another search.</p>";
+ document.getElementById("products").innerHTML=list.map(x=>`<article class="card"><img src="${x.img}" alt="${x.name}" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=700'"><div class="cardbody"><div class="meta">${x.restaurant} · ${x.cat}</div><h3>${x.name}</h3><div class="price">₹${x.price}</div><div class="cardfoot"><span class="meta">Sample item · Test only</span><button onclick="add(${x.id})">Add +</button></div></div></article>`).join("")||"<p>No dishes found. Try another search.</p>";
 }
 function add(id){cart[id]=(cart[id]||0)+1;updateCart()}
 function change(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];updateCart();openCart()}
@@ -86,7 +87,7 @@ function placeOrder(){
  if(!Object.keys(cart).length){alert("Please add at least one dish.");return}
  if(!name||!phone||!address){alert("Please enter your name, mobile number and delivery address.");return}
  const orderNo="DL"+Math.floor(100000+Math.random()*900000);
- document.getElementById("confirmation").innerHTML=`<div style="background:#30291d;border:1px solid #8e7444;border-radius:10px;padding:13px;margin-top:14px"><b style="color:#dfc58e">Demo order placed!</b><p style="margin:5px 0">Order reference: <b>${orderNo}</b></p><p class="note">Thank you, ${escapeHtml(name)}. This is a local demo confirmation only. No real order was sent.</p></div>`;
+ document.getElementById("confirmation").innerHTML=`<div style="background:#30291d;border:1px solid #8e7444;border-radius:10px;padding:13px;margin-top:14px"><b style="color:#dfc58e">Test order successful!</b><p style="margin:5px 0">Order reference: <b>${orderNo}</b></p><p class="note">Thank you, ${escapeHtml(name)}. This is only a website test. No real order was sent, no payment was collected, and no food will be prepared or delivered.</p></div>`;
  cart={};updateCart();
 }
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
